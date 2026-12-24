@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "Ten homogeneous hosts for cores of first-order reducts of Allen’s interval algebra"
+  description: >-
+    The model-complete core of a parameter-free first-order reduct of the rational
+    interval algebra can be presented on one of ten fixed homogeneous interval
+    hosts. Each host is characterised by its finite diagrams, and each basic
+    relation of the core is a union of complete pair diagrams on the chosen host.
+  authors:
+    - name: Manuel Bodirsky
+      github: manuel-bodirsky
+  responsible_maintainers:
+    - name: Manuel Bodirsky
+      github: manuel-bodirsky
+  license: Apache-2.0
+classification:
+  arxiv: [math.LO, cs.CC]
+  msc2020: [03C15, 03C35, 68Q25]
+sources:
+  - title: "A complexity dichotomy for first-order reducts of Allen’s interval algebra"
+    authors: [Manuel Bodirsky]
+    type: manuscript
+    location: "Section 4, Theorem 4.1 (forward implication), December 2026 manuscript"
+    relationship: formalizes
+    note: "The result submitted for comparison is the ten-host presentation for a supplied core."
+status:
+  scope: >-
+    The compared statement takes a countable relational structure, a homomorphism
+    in each direction between it and the interval reduct, and local approximability
+    of its endomorphisms by automorphisms. It proves the host presentation for that
+    core. General existence of model-complete cores and the full tractability
+    implication in the CSP dichotomy are outside this statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4, Mathlib, finite certificates computed with Python and checked in Lean."
+  notes: >-
+    The formalisation was developed with AI assistance at the manuscript author's
+    request. Codex wrote the Lean proofs and adapted the finite computations for
+    kernel checking. The certificate search supplies data; Lean verifies the
+    witnesses and both directions of the enumeration.
+fidelity:
+  divergences: >-
+    The statement takes the core and its homomorphisms as inputs. Hosts are specified
+    by their allowed Allen pair types and homogeneity. Definability of a basic
+    relation is expressed by a set of diagrams on a finite arity. The comparison
+    covers the forward implication of Theorem 4.1.
+review:
+  status: "self-assessed"
+  notes: "AI-assisted comparison with the manuscript and local Lean checks. Independent human review of the formal statement is unreported."
+alignment:
+  namespace: Allen
+  statements:
+    - source: "Theorem 4.1, forward implication"
+      lean: Allen.ten_host_presentation
+      module: Solution
+      status: proved
+      note: "A supplied countable model-complete core admits a presentation on one of the ten homogeneous hosts."
