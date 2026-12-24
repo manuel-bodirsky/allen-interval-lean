@@ -2,17 +2,9 @@ version: "v0.4"
 project:
   name: "Ten homogeneous structures for model-complete cores of first-order reducts of Allen’s interval algebra"
   description: >-
-    Consider rational intervals with the thirteen basic Allen relations. This structure
-    is homogeneous. Every isomorphism between two finite induced substructures
-    extends to an automorphism. The countable model-complete core of every
-    parameter-free first-order reduct of this structure is isomorphic to a
-    quantifier-free reduct of one of ten countable homogeneous structures.
-    Each of the ten is specified by a set of allowed Allen relations. Its finite
-    induced substructures are exactly, up to isomorphism, the finite sets of rational
-    intervals in which each pair of distinct intervals is related in one direction
-    or the other by an allowed relation. Under the isomorphism, the Allen relations
-    between the coordinates of a tuple determine whether it belongs to a given
-    basic relation of the core.
+    We prove that there are ten homogeneous structures in finite relational signatures
+    such that the model-complete core of every first-order reduct of Allen’s interval
+    algebra is isomorphic to a first-order reduct of one of them.
   authors:
     - name: Manuel Bodirsky
       github: manuel-bodirsky
