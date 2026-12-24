@@ -44,6 +44,12 @@ inductive Atom where
   deriving DecidableEq, Repr
 open Atom
 
+/-- Reverse the order of the two arguments of an Allen relation. -/
+def flip : Atom -> Atom
+  | eqv => eqv
+  | fwd i => rev i
+  | rev i => fwd i
+
 def atom {α : Type} [LT α] [DecidableLT α] [DecidableEq α] (x y : Prod α α) : Atom :=
   let (l,r) := x
   let (s,t) := y
