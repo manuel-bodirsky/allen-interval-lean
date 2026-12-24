@@ -1,11 +1,18 @@
 version: "v0.4"
 project:
-  name: "Ten homogeneous hosts for cores of first-order reducts of Allen’s interval algebra"
+  name: "Ten homogeneous structures for model-complete cores of first-order reducts of Allen’s interval algebra"
   description: >-
-    The model-complete core of a parameter-free first-order reduct of the rational
-    interval algebra can be presented on one of ten fixed homogeneous interval
-    hosts. Each host is characterised by its finite diagrams, and each basic
-    relation of the core is a union of complete pair diagrams on the chosen host.
+    Consider rational intervals with the thirteen basic Allen relations. This structure
+    is homogeneous. Every isomorphism between two finite induced substructures
+    extends to an automorphism. The countable model-complete core of every
+    parameter-free first-order reduct of this structure is isomorphic to a
+    quantifier-free reduct of one of ten countable homogeneous structures.
+    Each of the ten is specified by a set of allowed Allen relations. Its finite
+    induced substructures are exactly, up to isomorphism, the finite sets of rational
+    intervals in which each pair of distinct intervals is related in one direction
+    or the other by an allowed relation. Under the isomorphism, the Allen relations
+    between the coordinates of a tuple determine whether it belongs to a given
+    basic relation of the core.
   authors:
     - name: Manuel Bodirsky
       github: manuel-bodirsky
@@ -22,14 +29,14 @@ sources:
     type: manuscript
     location: "Section 4, Theorem 4.1 (forward implication), December 2026 manuscript"
     relationship: formalizes
-    note: "The result submitted for comparison is the ten-host presentation for a supplied core."
+    note: "The forward implication identifies ten countable homogeneous structures whose quantifier-free reducts include a copy of every such core."
 status:
   scope: >-
-    The compared statement takes a countable relational structure, a homomorphism
-    in each direction between it and the interval reduct, and local approximability
-    of its endomorphisms by automorphisms. It proves the host presentation for that
-    core. General existence of model-complete cores and the full tractability
-    implication in the CSP dichotomy are outside this statement.
+    The Lean statement takes the countable core as given. It assumes homomorphisms
+    in both directions between the core and the reduct. For every endomorphism
+    of the core and every finite subset of its domain, some automorphism must
+    agree with the endomorphism on that subset. The full CSP dichotomy remains
+    partially formalised.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -45,10 +52,12 @@ automation:
     witnesses and both directions of the enumeration.
 fidelity:
   divergences: >-
-    The statement takes the core and its homomorphisms as inputs. Hosts are specified
-    by their allowed Allen pair types and homogeneity. Definability of a basic
-    relation is expressed by a set of diagrams on a finite arity. The comparison
-    covers the forward implication of Theorem 4.1.
+    The comparison covers the forward implication of Theorem 4.1. The proof takes
+    the core and its homomorphisms as inputs. It gives a bijection from the core
+    to one of the ten structures and, for each basic relation, a set of matrices
+    of Allen relations. A tuple belongs to the basic relation exactly when the
+    matrix of Allen relations between the images of its coordinates belongs to
+    this set.
 review:
   status: "self-assessed"
   notes: "AI-assisted comparison with the manuscript and local Lean checks. Independent human review of the formal statement is unreported."
@@ -59,4 +68,4 @@ alignment:
       lean: Allen.ten_host_presentation
       module: Solution
       status: proved
-      note: "A supplied countable model-complete core admits a presentation on one of the ten homogeneous hosts."
+      note: "The given countable model-complete core is isomorphic to a quantifier-free reduct of one of the ten countable homogeneous structures."

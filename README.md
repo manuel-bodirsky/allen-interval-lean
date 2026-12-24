@@ -1,8 +1,18 @@
-# Ten homogeneous hosts for reducts of Allen’s interval algebra
+# Ten homogeneous structures for model-complete cores of first-order reducts of Allen’s interval algebra
 
-This Lean project accompanies Manuel Bodirsky’s manuscript *A complexity dichotomy for first-order reducts of Allen’s interval algebra*. The declaration submitted for comparison is the forward implication of Theorem 4.1.
+This Lean project accompanies Manuel Bodirsky’s manuscript *A complexity dichotomy for first-order reducts of Allen’s interval algebra*.
 
-Given a countable model-complete core of a parameter-free first-order reduct of the rational interval algebra, the theorem presents the core as a reduct of one of ten homogeneous hosts. It takes homomorphisms in both directions as inputs. The local core hypothesis says that on each finite tuple, every endomorphism agrees with an automorphism. The host has exactly the finite diagrams permitted by its mask. On that host each basic relation of the core is a union of complete pair diagrams. The full P versus NP-complete dichotomy remains partially formalised.
+Let $\mathfrak I$ be the structure on rational intervals with the thirteen basic Allen relations. A relational structure is *homogeneous* if every isomorphism between two of its finite induced substructures extends to an automorphism. The structure $\mathfrak I$ is homogeneous.
+
+Write $P,M,O,D,S,F$ for *precedes*, *meets*, *overlaps*, *during*, *starts*, and *finishes*, respectively. For each set $\mathcal C$ below, $\mathfrak H_{\mathcal C}$ is the countable homogeneous structure whose finite induced substructures are precisely, up to isomorphism, the finite substructures of $\mathfrak I$ in which every pair of distinct intervals is related in one direction or the other by a member of $\mathcal C$.
+
+**Theorem 4.1 (forward implication).** The countable model-complete core of every parameter-free first-order reduct of $\mathfrak I$ is isomorphic to a quantifier-free reduct of $\mathfrak H_{\mathcal C}$ for one of the following sets (juxtaposition denotes a set of relations):
+
+$$
+\varnothing,\quad P,\quad OD,\quad POD,\quad ODSF,\quad PODSF,\quad PMODSF,\quad ODS,\quad PODS,\quad PS.
+$$
+
+Under this isomorphism, the Allen relations between the coordinates of a tuple determine whether the tuple belongs to a given basic relation of the core. The Lean statement assumes a countable core with homomorphisms in both directions between it and the reduct. For every endomorphism of the core and every finite subset of its domain, some automorphism must agree with the endomorphism on that subset.
 
 ## Read the statement and proof
 
